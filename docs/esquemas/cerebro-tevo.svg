@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Arquitectura del cerebro de Tevo App DIY</title>
+  <desc id="desc">Flujo desde entrada de voz (PC o ESP32-S3) hacia openWakeWord, Whisper, enrutador de habilidades o LLM (local u OpenAI API), grafo 2D Tevo Conciencia, síntesis de voz y salida en dos ojitos o Notch.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#e2e2da" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9z" fill="#171717"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9z" fill="#cc4400"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="430" fill="#f5f5f0"/>
+  <rect width="920" height="430" fill="url(#grid)"/>
+
+  <!-- Cabecera -->
+  <rect x="28" y="24" width="6" height="34" fill="#ff5500"/>
+  <text x="46" y="42" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#a33600" letter-spacing="1.5">DALOR DIY / TEVO APP DIY</text>
+  <text x="46" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#171717">Cómo funciona el cerebro de Tevo</text>
+
+  <!-- Fila principal -->
+  <!-- 1. Entrada -->
+  <rect x="30" y="128" width="142" height="86" rx="4" fill="#efefea" stroke="#171717" stroke-width="2"/>
+  <rect x="30" y="128" width="142" height="22" rx="4" fill="#171717"/>
+  <text x="101" y="143" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#f5f5f0">1 · ENTRADA</text>
+  <text x="101" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#171717">Micrófono PC</text>
+  <text x="101" y="191" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#4b4b46">o ESP32-S3 (WS)</text>
+
+  <!-- 2. Wakeword + STT -->
+  <rect x="206" y="128" width="148" height="86" rx="4" fill="#efefea" stroke="#171717" stroke-width="2"/>
+  <rect x="206" y="128" width="148" height="22" rx="4" fill="#171717"/>
+  <text x="280" y="143" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#f5f5f0">2 · ESCUCHA</text>
+  <text x="280" y="171" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#171717">openWakeWord</text>
+  <text x="280" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#4b4b46">“Hey Jarvis” → Whisper</text>
+
+  <!-- 3. Enrutador -->
+  <rect x="388" y="128" width="150" height="86" rx="4" fill="#fff5ef" stroke="#ff5500" stroke-width="2.5"/>
+  <rect x="388" y="128" width="150" height="22" rx="4" fill="#ff5500"/>
+  <text x="463" y="143" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#171717">3 · ENRUTADOR</text>
+  <text x="463" y="171" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#171717">habilidades/</text>
+  <text x="463" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#4b4b46">Scripts Python simples</text>
+
+  <!-- 4. Cerebro LLM -->
+  <rect x="572" y="96" width="160" height="66" rx="4" fill="#dcf5ec" stroke="#0b6e56" stroke-width="2"/>
+  <text x="652" y="119" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#064b3b">CAMINO A · LOCAL</text>
+  <text x="652" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#171717">Ollama (Qwen 2.5)</text>
+  <text x="652" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#064b3b">Sin API · en tu PC</text>
+
+  <rect x="572" y="176" width="160" height="66" rx="4" fill="#fef3c7" stroke="#854d0e" stroke-width="2"/>
+  <text x="652" y="199" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#5c3a00">CAMINO B · API</text>
+  <text x="652" y="219" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#171717">Endpoint OpenAI</text>
+  <text x="652" y="233" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#5c3a00">Tu propia clave</text>
+
+  <!-- 5. Salida Tevo -->
+  <rect x="764" y="118" width="128" height="106" rx="4" fill="#171717" stroke="#171717" stroke-width="2"/>
+  <!-- Mini cara Tevo (dos ojitos naranjas) -->
+  <path d="M808 152v18m40-20v18" stroke="#ff792f" stroke-width="9" stroke-linecap="round"/>
+  <text x="828" y="192" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#f5f5f0">TEVO · SALIDA</text>
+  <text x="828" y="209" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#c3c3bc">Voz + Notch + ESP32</text>
+
+  <!-- Tevo Conciencia (grafo 2D) abajo -->
+  <rect x="286" y="286" width="376" height="100" rx="4" fill="#efefea" stroke="#171717" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="304" y="310" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#a33600">TEVO CONCIENCIA · GRAFO 2D</text>
+  <text x="304" y="330" font-family="system-ui, sans-serif" font-size="12.5" fill="#171717">Hechos cortos locales (conciencia.json)</text>
+  <text x="304" y="350" font-family="system-ui, sans-serif" font-size="11.5" fill="#4b4b46">Visualización educativa de memoria y relaciones</text>
+  <!-- Mini grafo decorativo -->
+  <g stroke="#54544f" stroke-width="1.5">
+    <line x1="602" y1="316" x2="636" y2="338"/>
+    <line x1="602" y1="316" x2="588" y2="360"/>
+    <line x1="636" y1="338" x2="620" y2="368"/>
+  </g>
+  <circle cx="602" cy="316" r="7" fill="#ff5500"/>
+  <circle cx="636" cy="338" r="5" fill="#171717"/>
+  <circle cx="588" cy="360" r="5" fill="#0b6e56"/>
+  <circle cx="620" cy="368" r="4" fill="#854d0e"/>
+
+  <!-- Flechas -->
+  <line x1="172" y1="171" x2="200" y2="171" stroke="#171717" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="354" y1="171" x2="382" y2="171" stroke="#171717" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M538 158 L566 132" fill="none" stroke="#171717" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M538 184 L566 208" fill="none" stroke="#171717" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M732 129 L758 152" fill="none" stroke="#171717" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M732 209 L758 188" fill="none" stroke="#171717" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M463 214 L463 280" fill="none" stroke="#cc4400" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-orange)" marker-start="url(#arrow-orange)"/>
+  <path d="M662 336 Q735 330 790 232" fill="none" stroke="#cc4400" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-orange)"/>
+
+  <!-- Pie / Nota -->
+  <text x="30" y="408" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#54544f">Licencia CC BY-NC-SA 4.0 · Sin Iris · Sin firmas · Sin Telegram · Sin IMAP de fábrica · Mismo WebSocket que Desk DIY</text>
+</svg>

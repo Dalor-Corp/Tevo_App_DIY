@@ -1,0 +1,15 @@
+# De la voz a la respuesta
+
+1. tevo.py lee la configuración y conecta la cola de eventos con Tk. Los trabajadores de audio y red son hilos de fondo. Al cerrar la ventana termina la sesión y se cancelan los avisos pendientes.
+2. audio.py recibe PCM mono de 16 kHz en bloques de 80 ms. oido.py detecta Hey Jarvis o recibe la activación manual. En reposo estima el ruido ambiente. Tras detectar voz espera al menos 900 ms de silencio. Sin voz regresa a reposo a los 5 segundos sin transcribir. Los tiempos se redondean al bloque siguiente. Otro clic o el límite de 12 segundos cierran la escucha. Whisper intenta CUDA y reintenta en CPU si falla la carga o la transcripción.
+3. asistente.py pasa de reposo a escuchando, pensando y hablando. Un fallo de procesamiento muestra error durante 2,5 segundos. El micrófono se pausa durante la respuesta. voz.py genera PCM con SAPI.
+4. enrutador.py prueba memoria, habilidades por nombre de archivo y finalmente cerebro.py. Cada sesión conserva en RAM los últimos seis pares de pregunta y respuesta de habilidades y modelo. Las órdenes de memoria se gestionan aparte y olvidar un hecho limpia el historial de esa sesión. El modelo recibe la pregunta tal cual y los hechos en un mensaje aparte de las instrucciones, como lista JSON marcada como datos. En modo API el historial, la pregunta y todos los hechos salen al proveedor. Ollama recibe /api/chat con think desactivado y reintenta sin el campo ante 400 o 422. La API recibe /chat/completions.
+5. conciencia.py conserva frases explícitas de hasta 160 caracteres en una lista JSON local en texto claro. «Recuerda que …» añade un hecho. «¿Qué recuerdas de mí?» lee la lista. «Olvida lo del café» elimina una coincidencia única. Se conservan los últimos max_nodos al escribir, 80 por defecto. Un temporal reemplaza al original y los archivos ilegibles por formato se renombran. El grafo usa atracción y repulsión, reserva espacio para el nodo central y acorta etiquetas. Con muchos hechos aún pueden coincidir etiquetas laterales. La ventana activa la escala por monitor en Windows y dimensiona los lienzos al abrir. La consola indica tipo y mensaje de los errores, con la clave de API oculta.
+
+## Tevo Desk DIY v1 (antes Trebor Desk DIY)
+
+Deja esp32.habilitado en false salvo en una red de confianza. **Cualquiera en la misma red podría conectarse, enviar audio y activar habilidades, incluida la apertura de programas autorizados. El protocolo v1 carece de clave y cifrado.** Evita exponer el puerto a internet.
+
+Con true se inicia un servidor para un dispositivo en ws://IP_DEL_PC:8780/ws y se anuncia por mDNS como _trebordiy._tcp.local. Requiere websockets y zeroconf. Comparte memoria y habilidades con el PC y crea otra instancia de los modelos de audio.
+
+Se aceptan hola, boton y fin_audio, y bloques de 2560 bytes PCM de 16 bits little-endian. Se ignoran mensajes desconocidos y el transporte puede cerrar conexiones con mensajes demasiado grandes. Se envían estado, audio en bloques de hasta 3200 bytes y audio_fin. Los avisos de temporizador se producen en el PC. No hay órdenes de volumen o texto para la pantalla.

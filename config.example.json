@@ -1,0 +1,31 @@
+{
+  "nombre": "Tevo",
+  "wakeword": "hey_jarvis",
+  "modo": "local",
+  "local": {
+    "ollama_url": "http://127.0.0.1:11434",
+    "modelo": "qwen2.5:3b",
+    "whisper_modelo": "small"
+  },
+  "api": {
+    "base_url": "https://api.ejemplo.com/v1",
+    "modelo": "modelo-elegido",
+    "api_key_env": "TEVO_API_KEY"
+  },
+  "voz": {
+    "motor": "windows_sapi",
+    "velocidad": 0
+  },
+  "esp32": {
+    "habilitado": false,
+    "puerto_ws": 8780
+  },
+  "conciencia": {
+    "archivo": "datos/conciencia.json",
+    "max_nodos": 80
+  },
+  "ciudad": "",
+  "programas": {
+    "calculadora": "calc.exe"
+  }
+}
