@@ -1,5 +1,13 @@
 import tkinter as tk
+from time import monotonic
 from . import cara, grafo, notch
+
+
+def espera(segundos):
+    """Título y aviso mientras piensa, para que una respuesta lenta no parezca un bloqueo."""
+    titulo = "Pensando" + (f" · {int(segundos)} s" if segundos >= 5 else "")
+    aviso = "El modelo está tardando. Puede estar cargando u ocupado con otra aplicación." if segundos >= 20 else ""
+    return titulo, aviso
 
 
 def abrir(eventos, boton, demo=False, nombre="Tevo"):
@@ -38,16 +46,22 @@ def abrir(eventos, boton, demo=False, nombre="Tevo"):
     flotante = notch.crear(raiz, boton)
 
     actual = "reposo"
+    desde = monotonic()
+    dicho = ""
 
     def animar(fase=0):
         cara.dibujar(ojos, actual, escala, fase)
         raiz.after(70, animar, fase+1)
 
     def mostrar(estado, texto, hechos):
-        nonlocal actual
+        nonlocal actual, desde, dicho
         if estado is None:
-            frase.config(text=texto)
+            dicho = texto[:175]
+            frase.config(text=dicho)
             return
+        if estado == "pensando":
+            desde = monotonic()
+            dicho = ""
         actual = estado
         titulo.config(text=estado.capitalize())
         flotante.config(text="••   " + estado.capitalize())
@@ -59,6 +73,11 @@ def abrir(eventos, boton, demo=False, nombre="Tevo"):
     def actualizar():
         while not eventos.empty():
             mostrar(*eventos.get())
+        if actual == "pensando":
+            nombre_estado, aviso = espera(monotonic() - desde)
+            titulo.config(text=nombre_estado)
+            if aviso:
+                frase.config(text=(dicho + "\n" + aviso).strip())
         raiz.after(75, actualizar)
 
     def ejemplo(i=0):

@@ -23,9 +23,21 @@ class Transcriptor:
             self.usar_cpu(error)
 
     def usar_cpu(self, error):
-        registrar(error, "Whisper CUDA, cambio a CPU")
+        if "cublas" in str(error).lower() or "cudnn" in str(error).lower():
+            print("Whisper usará el procesador: faltan las bibliotecas CUDA 12. No es un fallo, solo tarda un poco más.")
+        else:
+            registrar(error, "Whisper CUDA, cambio a CPU")
         self.cuda = False
         self.modelo = self.fabrica(self.nombre, device="cpu", compute_type="int8")
+
+    def calentar(self, audio):
+        """Prueba el modelo al arrancar, para no descubrir un fallo de CUDA en la primera pregunta."""
+        try:
+            list(self.modelo.transcribe(audio, language="es", vad_filter=False)[0])
+        except Exception as error:
+            if not self.cuda:
+                raise
+            self.usar_cpu(error)
 
     def leer(self, audio):
         try:
@@ -80,6 +92,8 @@ class Oido(Grabacion):
         download_models(model_names=[nombre])
         self.detector = Model(wakeword_models=[nombre], inference_framework="onnx")
         self.transcriptor = Transcriptor(WhisperModel, c["local"]["whisper_modelo"])
+        import numpy as np
+        self.transcriptor.calentar(np.zeros(16000, "float32"))
         self.reiniciar()
 
     def reiniciar(self):

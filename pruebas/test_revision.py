@@ -133,6 +133,26 @@ class Revision(unittest.TestCase):
             self.assertEqual(motor.leer(b"audio"), "hola")
             self.assertEqual([x.kwargs["device"] for x in fabrica.call_args_list], ["cuda", "cpu"])
 
+    def test_calentar(self):
+        def fallo():
+            raise RuntimeError("Library cublas64_12.dll is not found")
+            yield
+        gpu, cpu = Mock(), Mock()
+        gpu.transcribe.return_value = (fallo(), None)
+        cpu.transcribe.return_value = ([Mock(text="hola")], None)
+        fabrica = Mock(side_effect=[gpu, cpu])
+        motor = Transcriptor(fabrica, "small")
+        motor.calentar(b"silencio")
+        self.assertFalse(motor.cuda)
+        self.assertEqual(motor.leer(b"audio"), "hola")
+        self.assertEqual(fabrica.call_count, 2)
+
+    def test_espera(self):
+        from app.ventana import espera
+        self.assertEqual(espera(1), ("Pensando", ""))
+        self.assertEqual(espera(12.7), ("Pensando · 12 s", ""))
+        self.assertIn("tardando", espera(25)[1])
+
     def test_errores(self):
         clave = uuid4().hex
         salida = io.StringIO()

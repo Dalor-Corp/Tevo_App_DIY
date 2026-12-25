@@ -87,7 +87,11 @@ def escritorio(c, lista):
         import winsound
         winsound.MessageBeep()
 
-    responder = enrutador.sesion(c, lista, aviso)
+    sesion = enrutador.sesion(c, lista, aviso)
+
+    def responder(texto):
+        eventos.put((None, f"Te oí: «{texto}»", None))
+        return sesion(texto)
 
     def pc():
         voz = Voz(c)
