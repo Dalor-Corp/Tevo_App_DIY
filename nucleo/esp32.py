@@ -86,5 +86,7 @@ def servir(c, nueva_sesion, informar):
     with serve(sesion, "0.0.0.0", puerto, max_size=2560, compression=None) as servidor:
         red = Zeroconf()
         ips = socket.gethostbyname_ex(socket.gethostname())[2]
-        red.register_service(ServiceInfo(tipo, "Tevo." + tipo, parsed_addresses=ips, port=puerto))
+        # El ESP32 solo recibe la IP si el equipo tiene un nombre normal terminado en .local.
+        red.register_service(ServiceInfo(tipo, "Tevo." + tipo, server="tevo-pc.local.",
+                                         parsed_addresses=ips, port=puerto))
         servidor.serve_forever()
